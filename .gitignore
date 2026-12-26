@@ -1,0 +1,9 @@
+# RabbitRun: what stays out of git.
+# Never commit gateway keys, env files, dependencies, or build artifacts.
+.env
+.env.*
+*.secret
+node_modules/
+dist/
+*.ehpk
+__pycache__/
