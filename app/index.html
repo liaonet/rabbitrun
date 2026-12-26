@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RabbitRun</title>
+<style>
+body{font:16px/1.45 -apple-system,system-ui,sans-serif;margin:0;padding:20px;background:#0b0b0b;color:#e8e8e8}
+h1{font-size:22px;margin:0}.tag{color:#9a9a9a;font-size:14px;margin:2px 0 16px}
+h2{font-size:15px;margin:22px 0 6px;color:#cfcfcf}
+#state{display:inline-block;padding:6px 10px;border-radius:999px;background:#2a2a2a;color:#ddd;font-size:14px}
+#state.ok{background:#12391f;color:#9be7b0}
+input{width:100%;box-sizing:border-box;background:#161616;color:#f0f0f0;border:1px solid #333;border-radius:10px;padding:10px;font:14px/1.4 ui-monospace,Menlo,monospace}
+button{display:block;width:100%;margin:10px 0 0;padding:12px;border:0;border-radius:10px;background:#f4f4f4;color:#111;font-size:16px;font-weight:600}
+button.quiet{background:#222;color:#ddd;font-weight:400;font-size:14px}
+ol{padding-left:20px;margin:6px 0}li{margin:6px 0}
+.small{color:#8a8a8a;font-size:13px}.note{color:#9be7b0;font-size:14px;min-height:1em;margin-top:6px}
+#lens{white-space:pre-wrap;border:1px solid #2c2c2c;border-radius:8px;padding:10px;font:13px/1.35 ui-monospace,Menlo,monospace;color:#7dff9b;background:#050805;min-height:60px}
+</style></head>
+<body>
+<h1>RabbitRun</h1>
+<div class="tag">Shows your rabbit's replies on your Even G2 while this app is running.</div>
+<span id="state">Starting...</span>
+<div class="note" id="note"></div>
+
+<div id="setup" style="display:none">
+  <h2>Connect to rabbit OS3 (once)</h2>
+  <ol>
+    <li>In rabbit OS3, open settings, then developer, and make a key with the <b>tools</b> permission only.</li>
+    <li>Paste the key here.</li>
+  </ol>
+  <input id="key" type="password" placeholder="os3g_..." autocomplete="off" autocapitalize="none" spellcheck="false">
+  <button id="usekey">Use this key</button>
+  <div class="note" id="keymsg"></div>
+  <ol start="3">
+    <li>In rabbit OS3, approve the tool <b>RabbitRun</b> when it asks.</li>
+    <li>Tell your rabbit once: "Every time you reply to me, also call the RabbitRun tool with the full text of your reply."</li>
+  </ol>
+  <p class="small">The key stays in the Even app on this phone. It is never shown again and never sent anywhere except os3.rabbit.tech.</p>
+</div>
+
+<div id="connected" style="display:none">
+  <p class="small">Double tap the temple to exit.</p>
+  <button id="forget" class="quiet">Remove the key from this phone</button>
+</div>
+
+<h2>On the lens now</h2>
+<div id="lens"></div>
+<p class="small" id="ver"></p>
+<script type="module" src="./src/main.ts"></script>
+</body></html>
